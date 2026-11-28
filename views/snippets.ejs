@@ -1,0 +1,75 @@
+<section class="page-header">
+  <h2>Snippets</h2>
+
+  <% if (filters.tag || filters.user) { %>
+    <p>
+      Showing snippets
+      <% if (filters.tag) { %>
+        tagged with <strong><%= filters.tag %></strong>
+      <% } %>
+      <% if (filters.user) { %>
+        by <strong><%= filters.user %></strong>
+      <% } %>
+    </p>
+
+    <a class="button button-secondary" href="/snippets">Clear filter</a>
+  <% } else { %>
+    <p>Browse all saved snippets.</p>
+  <% } %>
+
+  <% if (filterMessage) { %>
+    <p class="notice"><%= filterMessage %></p>
+  <% } %>
+</section>
+
+<% if (snippets.length === 0 && !filterMessage) { %>
+  <section class="empty-state">
+    <h3>No snippets found</h3>
+    <p>Try another tag or username.</p>
+  </section>
+<% } %>
+
+<ul class="snippet-list">
+  <% for (const snippet of snippets) { %>
+    <li>
+      <article class="snippet">
+        <div class="snippet-header">
+          <div>
+            <p class="snippet-meta">
+              Added by
+              <% if (snippet.author) { %>
+                <a href="/snippets?user=<%= encodeURIComponent(snippet.author.username) %>"><%= snippet.author.username %></a>
+              <% } else { %>
+                a deleted user
+              <% } %>
+              on <time datetime="<%= snippet.createdAt.toISOString() %>"><%= snippet.createdAt.toISOString().slice(0, 10) %></time>
+            </p>
+
+            <p class="snippet-language"><%= snippet.language %></p>
+          </div>
+
+          <% if (user && snippet.author?.id === user.id) { %>
+            <div class="snippet-buttons">
+              <a class="button button-small" href="/snippets/<%= snippet.id %>/edit">Edit</a>
+
+              <form action="/snippets/<%= snippet.id %>/delete" method="post">
+                <%- include('csrf') -%>
+                <button class="button button-small button-danger" type="submit">Delete</button>
+              </form>
+            </div>
+          <% } %>
+        </div>
+
+        <% if (snippet.tags.length > 0) { %>
+          <div class="tag-list">
+            <% for (const tag of snippet.tags) { %>
+              <a class="tag" href="/snippets?tag=<%= encodeURIComponent(tag) %>"><%= tag %></a>
+            <% } %>
+          </div>
+        <% } %>
+
+        <pre><code><%= snippet.code %></code></pre>
+      </article>
+    </li>
+  <% } %>
+</ul>

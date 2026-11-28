@@ -1,0 +1,27 @@
+<section class="form-card auth-card">
+  <h2>Register</h2>
+  <p>Create an account to add and manage your own snippets.</p>
+
+  <form action="/register" method="post">
+    <%- include('csrf') -%>
+
+    <div class="form-input">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" autocomplete="username" maxlength="50" required />
+    </div>
+
+    <div class="form-input">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" required />
+    </div>
+
+    <div class="form-input">
+      <label for="confirmPassword">Repeat password</label>
+      <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" minlength="8" required />
+    </div>
+
+    <p class="form-help">Password must be at least 8 characters.</p>
+
+    <button class="button" type="submit">Register</button>
+  </form>
+</section>

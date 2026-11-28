@@ -1,0 +1,20 @@
+<section class="form-card auth-card">
+  <h2>Log in</h2>
+  <p>Access your saved snippets.</p>
+
+  <form action="/login" method="post">
+    <%- include('csrf') -%>
+
+    <div class="form-input">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" autocomplete="username" required />
+    </div>
+
+    <div class="form-input">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required />
+    </div>
+
+    <button class="button" type="submit">Log in</button>
+  </form>
+</section>

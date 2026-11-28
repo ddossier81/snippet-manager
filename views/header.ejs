@@ -1,0 +1,55 @@
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <h1>Snippet Manager</h1>
+    <p>Save and browse code snippets.</p>
+  </div>
+
+  <nav class="sidebar-nav" aria-label="Main navigation">
+    <a href="/snippets">All snippets</a>
+
+    <% if (user) { %>
+      <a href="/snippets/new">Add snippet</a>
+    <% } %>
+  </nav>
+
+  <section class="sidebar-section">
+    <h2>Search</h2>
+
+    <form action="/snippets" method="get">
+      <label for="sidebar-tag">Tag</label>
+      <input
+        type="text"
+        id="sidebar-tag"
+        name="tag"
+        value="<%= locals.filters?.tag ?? '' %>"
+        placeholder="javascript"
+      />
+
+      <label for="sidebar-user">User</label>
+      <input
+        type="text"
+        id="sidebar-user"
+        name="user"
+        value="<%= locals.filters?.user ?? '' %>"
+        placeholder="username"
+      />
+
+      <button type="submit">Search snippets</button>
+    </form>
+  </section>
+
+  <section class="sidebar-section account-section">
+    <h2>Account</h2>
+
+    <% if (user) { %>
+      <p class="signed-in-user">Signed in as <strong><%= user.username %></strong></p>
+      <form action="/logout" method="post">
+        <%- include('csrf') -%>
+        <button class="sidebar-link" type="submit">Log out</button>
+      </form>
+    <% } else { %>
+      <a href="/login">Log in</a>
+      <a href="/register">Register</a>
+    <% } %>
+  </section>
+</aside>

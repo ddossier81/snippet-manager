@@ -1,0 +1,51 @@
+<section class="form-card">
+  <% if (snippet) { %>
+    <h2>Edit snippet</h2>
+    <p>Update the language, tags, or code.</p>
+  <% } else { %>
+    <h2>Add snippet</h2>
+    <p>Create a new code snippet with optional tags.</p>
+  <% } %>
+
+  <form action="<%= snippet ? `/snippets/${snippet.id}` : '/snippets' %>" method="post">
+    <%- include('csrf') -%>
+
+    <div class="form-input">
+      <label for="language">Language</label>
+      <input
+        type="text"
+        id="language"
+        name="language"
+        value="<%= snippet?.language ?? '' %>"
+        placeholder="javascript"
+        maxlength="40"
+        required
+      />
+    </div>
+
+    <div class="form-input">
+      <label for="tags">Tags</label>
+      <input
+        type="text"
+        id="tags"
+        name="tags"
+        value="<%= snippet?.tags.join(', ') ?? '' %>"
+        placeholder="javascript, express, auth"
+      />
+    </div>
+
+    <div class="form-input">
+      <label for="code">Code</label>
+      <textarea
+        id="code"
+        name="code"
+        placeholder="Paste your code here"
+        maxlength="10000"
+        spellcheck="false"
+        required
+      ><%= snippet?.code ?? '' %></textarea>
+    </div>
+
+    <button class="button" type="submit"><%= snippet ? 'Save changes' : 'Add snippet' %></button>
+  </form>
+</section>
